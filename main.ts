@@ -1,7 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-const inputFile = readdirSync("/input")[0];
-const text = readFileSync("/input/" + inputFile, "utf8");
-const swapped = text.replace(/[a-z]/gi, (letter) =>
-  letter < "a" ? letter.toLowerCase() : letter.toUpperCase(),
-);
-writeFileSync("/output/" + inputFile.slice(0, -2) + "out", swapped);
+import fs from "fs";
+const path = fs.globSync("/input/*")[0];
+const text = fs.readFileSync(path, "utf8");
+fs.writeFileSync("/output/" + path.slice(7, -2) + "out", text.replace(/[a-z]/gi, c => String.fromCharCode(c.charCodeAt() ^ 32)));
